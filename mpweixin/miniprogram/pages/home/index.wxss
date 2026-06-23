@@ -1,0 +1,275 @@
+/* 顶部品牌条 */
+.store-card {
+  padding: 28rpx;
+  background: #fbf7f0;
+}
+
+.store-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.store-brand {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.store-logo {
+  width: 80rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+}
+
+.store-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #3d3026;
+}
+
+.store-note {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a7a66;
+}
+
+.store-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f1e8dc;
+  color: #6f5a47;
+  font-size: 24rpx;
+}
+
+.store-mine-arrow {
+  width: 26rpx;
+  height: 26rpx;
+  transform: rotate(-90deg);
+}
+
+/* 统一搜索框 */
+.search-bar {
+  margin-top: 24rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 0 16rpx 0 22rpx;
+  background: #fffdfa;
+  border: 1px solid #e7dccb;
+  border-radius: 18rpx;
+}
+
+.search-ico {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+  height: 88rpx;
+  font-size: 28rpx;
+  color: #43382c;
+}
+
+.search-go {
+  flex-shrink: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 14rpx;
+  background: #5c4836;
+  color: #fff;
+  font-size: 27rpx;
+}
+
+/* 两个核心入口 */
+.quick-row {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 18rpx;
+}
+
+.quick-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 92rpx;
+  border-radius: 16rpx;
+  background: #fffdfa;
+  border: 1px solid #eaddcb;
+  color: #5c4836;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.quick-ico {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 智能助手入口 */
+.ai-banner {
+  margin-top: 20rpx;
+  padding: 26rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  background: #fbf7f0;
+}
+
+.ai-banner-ico {
+  width: 52rpx;
+  height: 52rpx;
+  flex-shrink: 0;
+}
+
+.ai-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-banner-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3d3026;
+}
+
+.ai-banner-sub {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  color: #8a7a66;
+}
+
+.ai-banner-arrow {
+  width: 28rpx;
+  height: 28rpx;
+  transform: rotate(-90deg);
+  opacity: 0.6;
+}
+
+/* 常见症状 */
+.chip-card {
+  margin-top: 20rpx;
+  padding: 26rpx 28rpx;
+}
+
+.chip-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #3d3026;
+}
+
+.chip-ico {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.chip {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #f3ece1;
+  color: #735c42;
+  font-size: 26rpx;
+}
+
+/* 门店常备标题行 */
+.list-head {
+  margin-top: 30rpx;
+  margin-bottom: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.link-btn {
+  margin: 0;
+  padding: 0 20rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  border-radius: 999rpx;
+  background: #eef6eb;
+  color: #2e7d32;
+  border: 1px solid #cfe1cb;
+  font-size: 24rpx;
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 商品卡片 */
+.product-card {
+  margin-top: 20rpx;
+  padding: 26rpx;
+}
+
+.product-cover {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 18rpx;
+  margin-bottom: 20rpx;
+  background: #f5f0e7;
+}
+
+.product-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 14rpx;
+}
+
+.product-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.product-desc {
+  line-height: 1.7;
+  color: #5a5246;
+  margin: 14rpx 0;
+  font-size: 27rpx;
+}
+
+.product-foot {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.product-btns {
+  display: flex;
+  gap: 16rpx;
+}
+
+.mini-btn {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0;
+  font-size: 25rpx;
+  margin: 0;
+  text-align: center;
+}

@@ -1,0 +1,85 @@
+.auth-page {
+  min-height: 100vh;
+  background: #f4efe7;
+  padding: 36rpx 28rpx;
+  box-sizing: border-box;
+}
+
+.auth-shell {
+  padding-top: 80rpx;
+}
+
+.auth-brand {
+  margin-bottom: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-logo {
+  width: 132rpx;
+  height: 132rpx;
+  margin-bottom: 20rpx;
+}
+
+.brand-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #3d3026;
+  letter-spacing: 4rpx;
+  margin-bottom: 16rpx;
+}
+
+.brand-copy {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #7b6b59;
+  max-width: 520rpx;
+}
+
+.auth-card {
+  padding: 28rpx;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 14rpx;
+  margin-bottom: 28rpx;
+}
+
+.auth-tab {
+  flex: 1;
+  height: 78rpx;
+  line-height: 78rpx;
+  text-align: center;
+  border-radius: 14rpx;
+  background: #f4ede4;
+  color: #7a6651;
+  font-size: 28rpx;
+}
+
+.auth-tab-active {
+  background: #5c4836;
+  color: #fff;
+}
+
+.form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.auth-input {
+  min-height: 88rpx;
+  background: #f8f4ee;
+  border: 1px solid #e7dccf;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  color: #332b24;
+}
+
+.auth-submit {
+  margin-top: 10rpx;
+}

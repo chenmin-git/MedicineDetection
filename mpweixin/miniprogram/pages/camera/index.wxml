@@ -1,0 +1,33 @@
+<view class="page-container">
+  <view class="card camera-banner">
+    <view class="camera-title">图片查药</view>
+    <view class="camera-desc">拍一张药盒、饮片或药材图片，可为你匹配门店在售商品。</view>
+  </view>
+
+  <view class="card upload-card">
+    <view class="preview-box" bindtap="chooseImage">
+      <image wx:if="{{imagePath}}" class="preview-image" src="{{imagePath}}" mode="aspectFill"></image>
+      <view wx:else class="preview-placeholder">
+        <image class="preview-icon" src="/images/ui/scan.svg"></image>
+        <text>点击拍照或从相册选择中药图片</text>
+        <text class="preview-hint">支持药盒、饮片、药材近景图</text>
+      </view>
+    </view>
+    <button class="secondary-btn upload-btn" bindtap="chooseImage">重新选择</button>
+    <button class="primary-btn upload-btn" loading="{{detecting}}" bindtap="startRecognition">开始查找</button>
+  </view>
+
+  <view class="card tip-card">
+    <view class="section-title">
+      <view class="section-lead">
+        <image class="section-ico" src="/images/ui/bulb.svg"></image>
+        <text class="section-name">拍摄建议</text>
+      </view>
+      <text class="section-subtitle">这样更容易查到</text>
+    </view>
+    <view class="tip-item" wx:for="{{tips}}" wx:key="*this">
+      <image class="tip-leaf" src="/images/ui/leaf.svg"></image>
+      <text>{{item}}</text>
+    </view>
+  </view>
+</view>

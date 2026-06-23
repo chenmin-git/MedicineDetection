@@ -1,0 +1,76 @@
+<view class="page-container">
+  <scroll-view class="tab-scroll" scroll-x enable-flex>
+    <view
+      class="tab-item {{activeStatus === item.value ? 'active-tab' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="value"
+      data-status="{{item.value}}"
+      bindtap="switchTab"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <block wx:if="{{orders.length}}">
+    <block wx:for="{{orders}}" wx:key="id" wx:for-item="order">
+      <view class="card order-card">
+        <view class="order-head">
+          <view>
+            <view class="order-no">订单号 {{order.orderNo}}</view>
+            <view class="muted">{{order.createTime}}</view>
+          </view>
+          <view class="status-badge {{order.statusClass}}">{{order.status}}</view>
+        </view>
+
+        <view class="order-risk">
+          <view class="risk-line">用药提示：{{order.riskSummaryText || "暂无特别提示"}}</view>
+          <button class="ghost-btn risk-btn" loading="{{order.riskLoading}}" data-index="{{index}}" bindtap="analyzeRisk">
+            <image wx:if="{{!order.riskLoading}}" class="risk-ico" src="/images/ui/symptom.svg"></image>
+            <text>智能识别风险</text>
+          </button>
+        </view>
+        <view class="order-ai-risk" wx:if="{{order.aiRisk}}">
+          <view class="ai-risk-head">智能识别风险</view>
+          <rich-text class="ai-risk-body" nodes="{{order.aiRiskHtml}}"></rich-text>
+        </view>
+        <view class="order-reject" wx:if="{{order.rejectReason}}">驳回原因：{{order.rejectReason}}</view>
+
+        <block wx:for="{{order.items}}" wx:key="id" wx:for-item="line" wx:for-index="lineIndex">
+          <view class="order-item">
+            <view>
+              <view class="item-name">{{line.productName}}</view>
+              <view class="muted">{{line.spec}} · x{{line.quantity}}</view>
+            </view>
+            <view class="item-right">
+              <view class="pill {{line.unlockStatus === '已解锁' ? 'unlock-pill' : ''}}">{{line.receiptStatus}}</view>
+              <button
+                wx:if="{{line.unlockStatus !== '已解锁' && (order.status === '已发货' || order.status === '已完成')}}"
+                class="ghost-btn scan-btn"
+                data-order-index="{{index}}"
+                data-item-index="{{lineIndex}}"
+                bindtap="scanUnlock"
+              >
+                扫码验收
+              </button>
+            </view>
+          </view>
+        </block>
+
+        <view class="order-foot">
+          <view>
+            <view class="muted">验收进度 {{order.unlockProgress}}</view>
+            <view class="muted">{{order.status === '待支付' ? '付款后进入审核' : ('物流单号 ' + (order.shippingNo || '待发货'))}}</view>
+          </view>
+          <button wx:if="{{order.status === '待支付'}}" class="primary-btn shipping-btn pay-btn" data-id="{{order.id}}" bindtap="payOrder">立即支付</button>
+          <button wx:elif="{{order.shippingNo}}" class="secondary-btn shipping-btn" data-shipping="{{order.shippingNo}}" bindtap="copyShipping">复制物流单号</button>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <view class="empty-box card" wx:else>
+    <image class="empty-ico" src="/images/ui/order_empty.svg"></image>
+    <view class="empty-title">暂时还没有订单</view>
+    <view class="muted">下单后，这里会显示审核、发货和验收状态。</view>
+  </view>
+</view>

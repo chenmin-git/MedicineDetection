@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/auth/index",
+    "pages/home/index",
+    "pages/camera/index",
+    "pages/cart/index",
+    "pages/orders/index",
+    "pages/mine/index",
+    "pages/assistant/index",
+    "pages/aiSetting/index",
+    "pages/result/index",
+    "pages/checkout/index"
+  ],
+  "window": {
+    "backgroundColor": "#F7F4EC",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F7F4EC",
+    "navigationBarTitleText": "本草药房",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A7455",
+    "selectedColor": "#2E7D32",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/camera/index",
+        "text": "图片查药",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/cart/index",
+        "text": "购物车",
+        "iconPath": "images/icons/goods.png",
+        "selectedIconPath": "images/icons/goods-active.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/icons/mine.png",
+        "selectedIconPath": "images/icons/mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

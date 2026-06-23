@@ -1,0 +1,31 @@
+<view class="auth-page">
+  <view class="auth-shell">
+    <view class="auth-brand">
+      <image class="brand-logo" src="/images/ui/brand-logo.svg"></image>
+      <view class="brand-title">本草药房</view>
+      <view class="brand-copy">登录后可查看药材、加入购物车、下单与查看订单。</view>
+    </view>
+
+    <view class="auth-card card">
+      <view class="auth-tabs">
+        <view class="auth-tab {{mode === 'login' ? 'auth-tab-active' : ''}}" data-mode="login" bindtap="switchMode">登录</view>
+        <view class="auth-tab {{mode === 'register' ? 'auth-tab-active' : ''}}" data-mode="register" bindtap="switchMode">注册</view>
+      </view>
+
+      <view class="form-block">
+        <input class="auth-input" data-field="username" value="{{form.username}}" bindinput="onInput" placeholder="请输入用户名" />
+        <input class="auth-input" password data-field="password" value="{{form.password}}" bindinput="onInput" placeholder="请输入密码" />
+        <input
+          wx:if="{{mode === 'register'}}"
+          class="auth-input"
+          password
+          data-field="confirmPassword"
+          value="{{form.confirmPassword}}"
+          bindinput="onInput"
+          placeholder="请再次输入密码"
+        />
+        <button class="primary-btn auth-submit" bindtap="submit">{{mode === 'login' ? '登录' : '注册并登录'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,66 @@
+.setting-card {
+  padding: 28rpx;
+}
+
+.tip {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #8a7a66;
+  margin-bottom: 24rpx;
+}
+
+.preset-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.preset-label {
+  font-size: 26rpx;
+  color: #6f5a47;
+}
+
+.preset-tags {
+  display: flex;
+  gap: 14rpx;
+}
+
+.preset {
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  background: #f3ece1;
+  color: #6f5a47;
+  font-size: 26rpx;
+}
+
+.form-item {
+  margin-bottom: 22rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #5c4836;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 88rpx;
+  padding: 0 24rpx;
+  background: #f8f4ee;
+  border: 1px solid #e7dccf;
+  border-radius: 16rpx;
+  font-size: 27rpx;
+  color: #332b24;
+}
+
+.save-btn {
+  margin-top: 28rpx;
+}
+
+.restore-btn {
+  margin-top: 18rpx;
+}

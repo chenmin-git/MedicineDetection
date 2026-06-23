@@ -1,0 +1,38 @@
+<view class="page-container">
+  <view class="card setting-card">
+    <view class="section-title">
+      <view class="section-lead">
+        <image class="section-ico" src="/images/ui/bulb.svg"></image>
+        <text class="section-name">AI 服务配置</text>
+      </view>
+    </view>
+
+    <view class="tip">配置兼容 OpenAI 协议的服务地址、模型与密钥。可用 Kimi、DeepSeek 等，密钥仅保存在本机。</view>
+
+    <!-- 服务商预设 -->
+    <view class="preset-row">
+      <text class="preset-label">快捷选择</text>
+      <view class="preset-tags">
+        <view class="preset" wx:for="{{providers}}" wx:key="key" data-key="{{item.key}}" bindtap="usePreset">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">服务地址（Base URL）</text>
+      <input class="form-input" data-field="baseUrl" value="{{baseUrl}}" bindinput="onInput" placeholder="https://api.xxx.com/v1/chat/completions" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">模型名称</text>
+      <input class="form-input" data-field="model" value="{{model}}" bindinput="onInput" placeholder="如 moonshot-v1-8k / deepseek-chat" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">API 密钥</text>
+      <input class="form-input" data-field="apiKey" value="{{apiKey}}" bindinput="onInput" placeholder="以 sk- 开头的密钥" />
+    </view>
+
+    <button class="primary-btn save-btn" bindtap="save">保存配置</button>
+    <button class="secondary-btn restore-btn" bindtap="restoreDefault">恢复默认</button>
+  </view>
+</view>

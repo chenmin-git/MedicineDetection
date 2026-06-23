@@ -1,0 +1,53 @@
+<view class="page-container">
+  <view class="card result-head">
+    <view class="result-title">{{title}}</view>
+    <view class="result-summary">{{summary}}</view>
+    <view class="tag-wrap" wx:if="{{detectedLabels.length}}">
+      <view class="tag detect-tag" wx:for="{{detectedLabels}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="card photo-card" wx:if="{{prediction}}">
+    <view class="section-title">
+      <view class="section-lead">
+        <image class="section-ico" src="/images/ui/image.svg"></image>
+        <text class="section-name">图片信息</text>
+      </view>
+      <text class="section-subtitle">{{prediction.allTime}}</text>
+    </view>
+    <image class="predict-image" src="{{prediction.outImg}}" mode="aspectFill"></image>
+  </view>
+
+  <view wx:if="{{products.length}}">
+    <block wx:for="{{products}}" wx:key="id">
+      <view class="card product-card">
+        <image wx:if="{{item.cover}}" class="product-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="product-head">
+          <view>
+            <view class="product-name">{{item.name}}</view>
+            <view class="muted">{{item.spec}} · {{item.category}}</view>
+          </view>
+          <view class="pill">货位 {{item.locationCode}}</view>
+        </view>
+        <view class="tag-wrap">
+          <view class="tag" wx:for="{{item.symptomTags}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="product-desc">{{item.description}}</view>
+        <view class="product-warning">禁忌：{{item.taboo}}</view>
+        <view class="product-foot">
+          <view class="price-text">¥{{item.price}}</view>
+          <view class="product-btns">
+            <button class="ghost-btn mini-btn" data-index="{{index}}" bindtap="addToCart">加入购物车</button>
+            <button class="primary-btn mini-btn" data-index="{{index}}" bindtap="buyNow">立即购买</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty-box card" wx:else>
+    <image class="empty-ico" src="/images/ui/empty_search.svg"></image>
+    <view class="empty-title">暂时没有找到合适的药材</view>
+    <view class="muted">可以换个关键词，或重新上传一张更清晰的图片。</view>
+  </view>
+</view>

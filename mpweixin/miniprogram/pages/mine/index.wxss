@@ -1,0 +1,150 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 36rpx 30rpx;
+  background: #fbf7f0;
+}
+
+.profile-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #eef5ec;
+  border: 2rpx solid #d8e6d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-avatar-img {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #3d3026;
+  margin-bottom: 10rpx;
+}
+
+.profile-tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: #efe5d8;
+  color: #6b553f;
+  font-size: 22rpx;
+}
+
+.profile-logo {
+  width: 76rpx;
+  height: 76rpx;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* 订单概览 */
+.stat-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+}
+
+.link-more {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  color: #8b7a66;
+  font-size: 24rpx;
+}
+
+.link-arrow {
+  width: 26rpx;
+  height: 26rpx;
+  transform: rotate(-90deg);
+}
+
+.stat-row {
+  display: flex;
+  margin-top: 10rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  padding: 14rpx 0;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #5c4836;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8a7a66;
+}
+
+/* 常用入口 */
+.menu-card {
+  margin-top: 20rpx;
+  padding: 6rpx 28rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0ece2;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-ico {
+  width: 44rpx;
+  height: 44rpx;
+  flex-shrink: 0;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #43382c;
+}
+
+.menu-arrow {
+  width: 28rpx;
+  height: 28rpx;
+  transform: rotate(-90deg);
+  opacity: 0.6;
+}
+
+/* 退出登录 */
+.logout-full {
+  margin-top: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  color: #b15d4e;
+  border-color: #e6cfc8;
+}
+
+.logout-full .logout-ico {
+  width: 32rpx;
+  height: 32rpx;
+}

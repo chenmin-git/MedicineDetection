@@ -1,0 +1,191 @@
+/**app.wxss**/
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+} 
+
+button {
+  background: initial;
+}
+
+button:focus{
+  outline: 0;
+}
+
+button::after{
+  border: none;
+}
+
+
+page {
+  background: #f6f6f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+page {
+  background: #f4efe7;
+  color: #332b24;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page-container {
+  /* 底部留出自定义 tabBar 的高度 + 全面屏安全区，避免内容被遮挡 */
+  padding: 24rpx 24rpx calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: #fffdfa;
+  border-radius: 20rpx;
+  border: 1px solid #e6dccf;
+  box-shadow: 0 8rpx 18rpx rgba(90, 67, 48, 0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+/* 标题左侧：图标 + 文案 */
+.section-lead {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.section-lead .section-ico {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+}
+
+.section-lead .section-name,
+.section-title text:first-child {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3d3026;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #8b7a66;
+}
+
+/* 通用小图标尺寸 */
+.icon-16 { width: 28rpx; height: 28rpx; }
+.icon-20 { width: 34rpx; height: 34rpx; }
+.icon-24 { width: 40rpx; height: 40rpx; }
+
+.primary-btn {
+  background: #5c4836;
+  color: #fff;
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 29rpx;
+  font-weight: 500;
+}
+
+.secondary-btn {
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 29rpx;
+  color: #5c4836;
+  background: #fffdfa;
+  border: 1px solid #d6c8b6;
+}
+
+.ghost-btn {
+  border-radius: 14rpx;
+  padding: 0 24rpx;
+  height: 74rpx;
+  line-height: 74rpx;
+  font-size: 26rpx;
+  color: #6f5a47;
+  background: #f5efe8;
+  border: 1px solid #e2d6c8;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 18rpx;
+  border-radius: 12rpx;
+  background: #f2ede5;
+  color: #6c5a48;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-box {
+  margin-top: 60rpx;
+  padding: 60rpx 24rpx;
+  text-align: center;
+  color: #8c7b63;
+}
+
+.price-text {
+  color: #98512b;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.muted {
+  color: #8d7c68;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 18rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  background: #efe7dc;
+  color: #735e48;
+}
+
+/* 按钮按压反馈，统一交互手感 */
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.link-btn,
+.logout-btn {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.ghost-btn:active,
+.link-btn:active,
+.logout-btn:active {
+  opacity: 0.86;
+  transform: scale(0.98);
+}
+
+.primary-btn {
+  box-shadow: 0 8rpx 18rpx rgba(92, 72, 54, 0.18);
+}
+
+/* 空状态插画图标 */
+.empty-ico {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto 20rpx;
+  display: block;
+  opacity: 0.9;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #6f5e49;
+}

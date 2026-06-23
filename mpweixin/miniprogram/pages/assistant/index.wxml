@@ -1,0 +1,76 @@
+<view class="assistant-page">
+  <!-- 顶部 -->
+  <view class="assist-head">
+    <view class="assist-title">
+      <image class="assist-logo" src="/images/ui/brand-logo.svg"></image>
+      <view>
+        <view class="assist-name">本草智能助手</view>
+        <view class="assist-sub">对症选药 · 用药咨询 · 配伍禁忌</view>
+      </view>
+    </view>
+    <view class="assist-setting" bindtap="openSetting">AI 设置</view>
+  </view>
+
+  <!-- 对话区 -->
+  <scroll-view class="assist-msgs" scroll-y scroll-into-view="{{scrollIntoId}}" scroll-with-animation>
+    <view
+      wx:for="{{messages}}"
+      wx:key="index"
+      id="msg-{{index}}"
+      class="msg {{item.role === 'user' ? 'msg-user' : 'msg-ai'}}"
+    >
+      <!-- 商品推荐卡片（与系统联动，可直接加购/购买） -->
+      <view wx:if="{{item.type === 'products'}}" class="prod-list">
+        <view class="prod-card" wx:for="{{item.products}}" wx:for-item="p" wx:key="id">
+          <image wx:if="{{p.cover}}" class="prod-cover" src="{{p.cover}}" mode="aspectFill"></image>
+          <view class="prod-info">
+            <view class="prod-name">{{p.name}}</view>
+            <view class="prod-meta">{{p.category}} · ¥{{p.price}}</view>
+            <view class="prod-tags">
+              <text class="prod-tag" wx:for="{{p.symptomTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <view class="prod-btns">
+              <view class="prod-btn ghost" data-product="{{p}}" catchtap="addToCart">加入购物车</view>
+              <view class="prod-btn primary" data-product="{{p}}" catchtap="buyNow">立即购买</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <rich-text wx:elif="{{item.role !== 'user'}}" class="bubble md-bubble" nodes="{{item.html}}"></rich-text>
+      <view wx:else class="bubble">{{item.content}}</view>
+    </view>
+    <view wx:if="{{loading}}" class="msg msg-ai">
+      <view class="bubble bubble-loading">正在思考…</view>
+    </view>
+  </scroll-view>
+
+  <!-- 猜你想问（仿管理员，仅会话起始展示） -->
+  <view class="suggest-box" wx:if="{{messages.length <= 1}}">
+    <view class="suggest-title">猜你想问</view>
+    <view class="suggest-list">
+      <view
+        class="suggest-item"
+        wx:for="{{suggestions}}"
+        wx:key="q"
+        data-index="{{index}}"
+        bindtap="selectSuggestion"
+      >{{item.q}}</view>
+    </view>
+  </view>
+
+  <!-- 输入区（加大输入框） -->
+  <view class="assist-input">
+    <textarea
+      class="assist-field"
+      value="{{input}}"
+      placeholder="输入你的问题…"
+      bindinput="onInput"
+      auto-height
+      maxlength="-1"
+      cursor-spacing="20"
+    ></textarea>
+    <view class="assist-send {{loading ? 'is-loading' : ''}}" bindtap="send">
+      <image class="send-ico" src="/images/ui/send.svg"></image>
+    </view>
+  </view>
+</view>

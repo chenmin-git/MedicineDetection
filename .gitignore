@@ -1,0 +1,24 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# dependency / build outputs
+**/node_modules/
+**/dist/
+**/target/
+**/__pycache__/
+**/.venv/
+**/.idea/
+
+# runtime outputs
+MedicineDetection_flask/runs/
+
+# generated training artifacts
+MedicineDetection_flask/runs/detect/
+
+# local ffmpeg archive
+ffmpeg-7.1-full_build.7z
+**/*.zip
+promo-video/
+截图素材/

@@ -1,0 +1,85 @@
+from openai import OpenAI
+import requests
+
+
+class ChatAPI:
+    def __init__(self, deepseek_api_key, qwen_api_key):
+        self.deepseek_api_key = (deepseek_api_key or "").strip()
+        self.qwen_api_key = (qwen_api_key or "").strip()
+        self.deepseek_client = None
+        if self.deepseek_api_key:
+            self.deepseek_client = OpenAI(
+                api_key=self.deepseek_api_key,
+                base_url="https://api.deepseek.com"
+            )
+        self.qwen_headers = {
+            "Authorization": f"Bearer {self.qwen_api_key}",
+            "Content-Type": "application/json"
+        }
+        self.qwen_url = "https://api.siliconflow.cn/v1/chat/completions"
+
+    def deepseek_request(self, messages, model="deepseek-chat", stream=False):
+        """DeepSeek API请求方法"""
+        if not self.deepseek_client:
+            return "未配置 DeepSeek API Key，已跳过 AI 建议。"
+        try:
+            response = self.deepseek_client.chat.completions.create(
+                model=model,
+                messages=messages,
+                stream=stream
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            return f"DeepSeek 建议生成失败：{str(e)}"
+    def qwen_request(self, messages, model="Qwen/Qwen2.5-14B-Instruct",
+                     max_tokens=512, temperature=0.7):
+        """Qwen API请求方法"""
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": False,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "top_p": 0.7,
+            "top_k": 50,
+            "frequency_penalty": 0.5,
+            "response_format": {"type": "text"}
+        }
+
+        if not self.qwen_api_key:
+            return "未配置 Qwen API Key，已跳过 AI 建议。"
+
+        try:
+            response = requests.post(
+                self.qwen_url,
+                json=payload,
+                headers=self.qwen_headers
+            )
+            response.raise_for_status()
+            data = response.json()
+            return data['choices'][0]['message']['content']
+        except requests.exceptions.RequestException as e:
+            return f"Request Error: {str(e)}"
+        except KeyError:
+            return "Error parsing API response"
+
+# 使用示例
+if __name__ == "__main__":
+    # 初始化实例
+    chat = ChatAPI(
+        deepseek_api_key="",
+        qwen_api_key=""
+    )
+
+    # 构造通用消息
+    messages = [
+        {"role": "user", "content": "我用yolo初步检测出脑膜瘤。请生成实质性建议，包括检查项目、手术方案、药物选择等"}
+    ]
+
+    # 调用DeepSeek
+    print("DeepSeek Response:")
+    print(chat.deepseek_request([{"role": "system", "content": "You are a helpful assistant"}] + messages))
+
+    # 调用Qwen
+    # print("\nQwen Response:")
+    # print(chat.qwen_request(messages))

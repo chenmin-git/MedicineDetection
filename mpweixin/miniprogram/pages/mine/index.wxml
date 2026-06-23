@@ -1,0 +1,74 @@
+<view class="page-container">
+  <!-- 账号信息 -->
+  <view class="card profile-card">
+    <view class="profile-avatar">
+      <image class="profile-avatar-img" src="/images/tabbar/mine-active.svg"></image>
+    </view>
+    <view class="profile-info">
+      <view class="profile-name">{{currentUser}}</view>
+      <view class="profile-tag">本草会员 · 已登录</view>
+    </view>
+    <image class="profile-logo" src="/images/ui/brand-logo.svg"></image>
+  </view>
+
+  <!-- 订单概览 -->
+  <view class="card stat-card">
+    <view class="section-title">
+      <view class="section-lead">
+        <image class="section-ico" src="/images/tabbar/order.svg"></image>
+        <text class="section-name">我的订单</text>
+      </view>
+      <view class="link-more" bindtap="goOrders">
+        <text>全部订单</text>
+        <image class="link-arrow" src="/images/ui/chevron.svg"></image>
+      </view>
+    </view>
+    <view class="stat-row">
+      <view class="stat-item" bindtap="goOrders">
+        <view class="stat-num">{{stats.pendingPay}}</view>
+        <view class="stat-label">待支付</view>
+      </view>
+      <view class="stat-item" bindtap="goOrders">
+        <view class="stat-num">{{stats.pendingReview}}</view>
+        <view class="stat-label">待审核</view>
+      </view>
+      <view class="stat-item" bindtap="goOrders">
+        <view class="stat-num">{{stats.pendingShip}}</view>
+        <view class="stat-label">待发货</view>
+      </view>
+      <view class="stat-item" bindtap="goOrders">
+        <view class="stat-num">{{stats.done}}</view>
+        <view class="stat-label">已完成</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常用入口 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goAssistant">
+      <image class="menu-ico" src="/images/ui/bulb.svg"></image>
+      <text class="menu-text">智能助手</text>
+      <image class="menu-arrow" src="/images/ui/chevron.svg"></image>
+    </view>
+    <view class="menu-item" bindtap="goCart">
+      <image class="menu-ico" src="/images/ui/cart.svg"></image>
+      <text class="menu-text">我的购物车</text>
+      <image class="menu-arrow" src="/images/ui/chevron.svg"></image>
+    </view>
+    <view class="menu-item" bindtap="showAddress">
+      <image class="menu-ico" src="/images/ui/address.svg"></image>
+      <text class="menu-text">收货信息</text>
+      <image class="menu-arrow" src="/images/ui/chevron.svg"></image>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <image class="menu-ico" src="/images/ui/leaf.svg"></image>
+      <text class="menu-text">关于本草药房</text>
+      <image class="menu-arrow" src="/images/ui/chevron.svg"></image>
+    </view>
+  </view>
+
+  <button class="secondary-btn logout-full" bindtap="handleLogout">
+    <image class="logout-ico" src="/images/ui/logout.svg"></image>
+    <text>退出登录</text>
+  </button>
+</view>

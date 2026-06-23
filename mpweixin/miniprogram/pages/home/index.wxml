@@ -1,0 +1,104 @@
+<view class="page-container">
+  <!-- 顶部品牌条 + 统一搜索 -->
+  <view class="store-card card">
+    <view class="store-head">
+      <view class="store-brand">
+        <image class="store-logo" src="/images/ui/brand-logo.svg"></image>
+        <view>
+          <view class="store-name">本草药房</view>
+          <view class="store-note">常用饮片 · 审核后发货</view>
+        </view>
+      </view>
+      <view class="store-mine" bindtap="goMine">
+        <text>我的</text>
+        <image class="store-mine-arrow" src="/images/ui/chevron.svg"></image>
+      </view>
+    </view>
+
+    <!-- 一个搜索框搞定药名与症状 -->
+    <view class="search-bar">
+      <image class="search-ico" src="/images/ui/search.svg"></image>
+      <input
+        class="search-field"
+        placeholder="搜药名或症状，如 失眠 / 黄芪"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        confirm-type="search"
+        bindconfirm="searchByKeyword"
+      />
+      <view class="search-go" bindtap="searchByKeyword">搜索</view>
+    </view>
+
+    <!-- 两个核心入口 -->
+    <view class="quick-row">
+      <view class="quick-item" bindtap="openCamera">
+        <image class="quick-ico" src="/images/ui/scan.svg"></image>
+        <text>拍照识药</text>
+      </view>
+      <view class="quick-item" bindtap="viewAllProducts">
+        <image class="quick-ico" src="/images/ui/shop.svg"></image>
+        <text>全部药材</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 智能助手入口 -->
+  <view class="card ai-banner" bindtap="goAssistant">
+    <image class="ai-banner-ico" src="/images/ui/bulb.svg"></image>
+    <view class="ai-banner-text">
+      <view class="ai-banner-title">智能助手</view>
+      <view class="ai-banner-sub">对症选药 · 用药咨询 · 配伍禁忌</view>
+    </view>
+    <image class="ai-banner-arrow" src="/images/ui/chevron.svg"></image>
+  </view>
+
+  <!-- 常见症状：点一下直接查 -->
+  <view class="card chip-card" wx:if="{{hotSymptoms.length}}">
+    <view class="chip-head">
+      <image class="chip-ico" src="/images/ui/fire.svg"></image>
+      <text>常见症状</text>
+    </view>
+    <view class="chip-wrap">
+      <view class="chip" wx:for="{{hotSymptoms}}" wx:key="*this" data-symptom="{{item}}" bindtap="useHotSymptom">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 门店常备 -->
+  <view class="list-head">
+    <view class="section-lead">
+      <image class="section-ico" src="/images/ui/shop.svg"></image>
+      <text class="section-name">门店常备</text>
+    </view>
+    <view class="link-btn" bindtap="viewAllProducts">查看全部</view>
+  </view>
+
+  <block wx:for="{{featuredProducts}}" wx:key="id">
+    <view class="product-card card">
+      <image wx:if="{{item.cover}}" class="product-cover" src="{{item.cover}}" mode="aspectFill"></image>
+      <view class="product-head">
+        <view>
+          <view class="product-name">{{item.name}}</view>
+          <view class="muted">{{item.spec}} · 货位 {{item.locationCode}}</view>
+        </view>
+        <view class="pill">{{item.category}}</view>
+      </view>
+      <view class="tag-wrap">
+        <view class="tag" wx:for="{{item.symptomTags}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="product-desc">{{item.description}}</view>
+      <view class="product-foot">
+        <view class="price-text">¥{{item.price}}</view>
+        <view class="product-btns">
+          <button class="ghost-btn mini-btn" data-index="{{index}}" bindtap="addToCart">加入购物车</button>
+          <button class="primary-btn mini-btn" data-index="{{index}}" bindtap="buyNow">立即购买</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty-box card" wx:if="{{!featuredProducts.length}}">
+    <image class="empty-ico" src="/images/ui/empty_search.svg"></image>
+    <view class="empty-title">门店药材加载中</view>
+    <view class="muted">请确认后端服务已启动。</view>
+  </view>
+</view>

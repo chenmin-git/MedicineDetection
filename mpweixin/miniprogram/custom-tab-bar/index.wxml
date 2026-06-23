@@ -1,0 +1,14 @@
+<!-- 自定义 tabBar：用 <image> 渲染 SVG 图标，规避原生 tabBar PNG 不显示的问题 -->
+<view class="tab-bar">
+  <view
+    class="tab-bar-item"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <image class="tab-icon" src="{{selected === index ? item.selectedIconPath : item.iconPath}}"></image>
+    <view class="tab-text {{selected === index ? 'tab-text-active' : ''}}">{{item.text}}</view>
+  </view>
+</view>

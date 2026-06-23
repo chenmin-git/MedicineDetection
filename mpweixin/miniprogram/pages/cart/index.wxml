@@ -1,0 +1,54 @@
+<view class="page-container">
+  <block wx:if="{{cartItems.length}}">
+    <block wx:for="{{cartItems}}" wx:key="id">
+      <view class="card cart-card">
+        <view class="cart-select" data-index="{{index}}" bindtap="toggleSelect">
+          <view class="select-circle {{item.selected ? 'selected' : ''}}"></view>
+        </view>
+        <view class="cart-main">
+          <view class="cart-body">
+            <image wx:if="{{item.product.cover}}" class="cart-cover" src="{{item.product.cover}}" mode="aspectFill"></image>
+            <view class="cart-info">
+              <view class="cart-head">
+                <view>
+                  <view class="cart-name">{{item.product.name}}</view>
+                  <view class="muted">{{item.product.spec}} · 货位 {{item.product.locationCode}}</view>
+                </view>
+                <view class="price-text small-price">¥{{item.product.price}}</view>
+              </view>
+              <view class="cart-warning">禁忌：{{item.product.taboo}}</view>
+              <view class="cart-foot">
+                <view class="qty-box">
+                  <view class="qty-btn" data-index="{{index}}" data-step="-1" bindtap="changeQuantity">-</view>
+                  <view class="qty-value">{{item.quantity}}</view>
+                  <view class="qty-btn" data-index="{{index}}" data-step="1" bindtap="changeQuantity">+</view>
+                </view>
+                <view class="cart-actions">
+                  <view class="muted">小计 ¥{{item.lineTotal}}</view>
+                  <view class="remove-btn" data-index="{{index}}" bindtap="removeItem">移除</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="card checkout-bar">
+      <view>
+        <view class="muted">合计金额</view>
+        <view class="price-text">¥{{totalAmount}}</view>
+      </view>
+      <button class="primary-btn checkout-btn" bindtap="checkout">
+        <image class="checkout-ico" src="/images/ui/check_light.svg"></image>
+        <text>去结算</text>
+      </button>
+    </view>
+  </block>
+
+  <view class="empty-box card" wx:else>
+    <image class="empty-ico" src="/images/ui/cart_empty.svg"></image>
+    <view class="empty-title">购物车还是空的</view>
+    <view class="muted">去首页看看常备药材，或试试图片查药。</view>
+  </view>
+</view>

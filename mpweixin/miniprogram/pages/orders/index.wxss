@@ -1,0 +1,193 @@
+.tab-scroll {
+  white-space: nowrap;
+  margin-bottom: 22rpx;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 28rpx;
+  margin-right: 18rpx;
+  border-radius: 14rpx;
+  background: #efe7dc;
+  color: #705c48;
+  font-size: 26rpx;
+}
+
+.active-tab {
+  background: #5c4836;
+  color: #fff;
+}
+
+.order-card {
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.order-head,
+.order-foot,
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.order-head {
+  align-items: flex-start;
+}
+
+.order-no {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.status-badge {
+  padding: 8rpx 18rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  background: #efe7dc;
+  color: #705c48;
+}
+
+.status-pay {
+  background: #f8ead7;
+  color: #9a6530;
+}
+
+.status-pending {
+  background: #fff0d9;
+  color: #9c6d1f;
+}
+
+.status-ready {
+  background: #eef2e6;
+  color: #586644;
+}
+
+.status-shipped {
+  background: #edf0f5;
+  color: #5b6776;
+}
+
+.status-rejected {
+  background: #fde8e5;
+  color: #b95646;
+}
+
+.order-risk,
+.order-reject {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  line-height: 1.7;
+  font-size: 24rpx;
+}
+
+.order-risk {
+  background: #f8f4ed;
+  color: #5b5147;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.risk-line {
+  line-height: 1.7;
+}
+
+.risk-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 22rpx;
+  font-size: 24rpx;
+}
+
+.risk-ico {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+/* AI 风险分析结果 */
+.order-ai-risk {
+  margin-top: 18rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #eef6eb;
+  border: 1rpx solid #cfe1cb;
+}
+
+.ai-risk-head {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 10rpx;
+}
+
+.ai-risk-body {
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: #4a5546;
+  white-space: pre-wrap;
+}
+
+.order-reject {
+  background: #fdeeea;
+  color: #b15d4e;
+}
+
+.order-item {
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1px solid #f0ece2;
+}
+
+.item-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+.unlock-pill {
+  background: #eef2e6;
+  color: #586644;
+}
+
+.scan-btn {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 18rpx;
+  font-size: 22rpx;
+}
+
+.scan-action {
+  margin-top: 18rpx;
+}
+
+.order-foot {
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.shipping-btn {
+  height: 70rpx;
+  line-height: 70rpx;
+  padding: 0 22rpx;
+  font-size: 24rpx;
+}
+
+.pay-btn {
+  min-width: 180rpx;
+}
